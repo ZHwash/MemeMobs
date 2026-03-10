@@ -1,0 +1,10 @@
+{
+  "type": "meme_mobs:giant_pigeon_spawn",
+  "biomes": [
+    "minecraft:meadow",
+    "minecraft:birch_forest",
+    "minecraft:river",
+    "minecraft:mangrove_swamp"
+  ],
+  "weight": 1
+}

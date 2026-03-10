@@ -17,7 +17,7 @@
                   "type": "meme_mobs:giant_pigeon",
                   "distance": {
                     "absolute": {
-                      "max": 64
+                      "max": 640
                     }
                   }
                 }

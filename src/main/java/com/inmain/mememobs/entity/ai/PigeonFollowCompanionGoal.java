@@ -1,6 +1,5 @@
 package com.inmain.mememobs.entity.ai;
 import com.inmain.mememobs.entity.custom.PigeonEntity;
-import com.inmain.mememobs.entity.helper.PigeonAIBehaviorHelper;
 import net.minecraft.world.entity.ai.goal.Goal;
 import java.util.EnumSet;
 import java.util.List;
@@ -46,7 +45,8 @@ public class PigeonFollowCompanionGoal extends Goal {
         return false;
     }
     private boolean shouldPerformCompanionFollow() {
-        return PigeonAIBehaviorHelper.canPerformAIBehavior(this.pigeon);
+        // 跳舞时不执行同伴跟随
+        return !this.pigeon.isDancing();
     }
     @Override
     public boolean canContinueToUse() {

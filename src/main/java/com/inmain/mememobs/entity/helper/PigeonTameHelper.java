@@ -1,64 +1,83 @@
 package com.inmain.mememobs.entity.helper;
-import com.inmain.mememobs.MemeMobs;
+
 import com.inmain.mememobs.entity.custom.PigeonEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.AABB;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * 鸽子驯服系统助手
+ * 处理所有与驯服相关的逻辑
+ */
 public class PigeonTameHelper {
-    public static final int MAX_TEMPER = 100;
-    public static boolean increaseTemper(PigeonEntity pigeon, int amount) {
-        if (!pigeon.isTamed()) {
-            int oldTemper = pigeon.getTemper();
-            pigeon.setTemper(Math.min(pigeon.getTemper() + amount, MAX_TEMPER));
-            if (pigeon.getTemper() >= MAX_TEMPER && !pigeon.level().isClientSide) {
-                return true;
-            }
-        }
-        return false;
-    }
-    public static void tryToTameWithCornBug(PigeonEntity pigeon, Player player) {
+    
+    private static final double TELEPORT_DISTANCE = 32.0D;
+    
+    /**
+     * 检查鸽子是否可以被玩家驯服
+     */
+    public static boolean canBeTamedBy(PigeonEntity pigeon, Player player) {
         if (pigeon.isTamed()) {
-            return;
-        }
-        float successChance = 0.2F + (pigeon.getTemper() / (float)MAX_TEMPER) * 0.8F;
-        boolean success = pigeon.getRandom().nextFloat() <= successChance;
-        if (success && !net.neoforged.neoforge.event.EventHooks.onAnimalTame(pigeon, player)) {
-            pigeon.tame(player);
-            pigeon.getNavigation().stop();
-            pigeon.setTarget(null);
-            pigeon.setSitting(true);
-            pigeon.level().broadcastEntityEvent(pigeon, (byte)7);
-        } else {
-            pigeon.level().broadcastEntityEvent(pigeon, (byte)6);
-            pigeon.setTemper(Math.max(0, pigeon.getTemper() - 5));
-        }
-    }
-    public static boolean shouldAvoidPlayer(PigeonEntity pigeon, Player player) {
-        if (pigeon.isTamed()) {
-            return false;
+            UUID owner = pigeon.getOwnerUUID();
+            return owner != null && owner.equals(player.getUUID());
         }
         return true;
     }
-    public static boolean canPlayerApproach(PigeonEntity pigeon, Player player) {
-        if (pigeon.isTamed()) {
-            return true;
-        }
-        return player.isCrouching();
+    
+    /**
+     * 执行驯服操作
+     */
+    public static void tame(PigeonEntity pigeon, Player player) {
+        pigeon.setTamed(true);
+        pigeon.setOwnerUUID(player.getUUID());
     }
-    public static boolean canSitOnPlayerShoulder(PigeonEntity pigeon, Player player) {
-        if (!pigeon.isTamed()) {
-            return false;
+    
+    /**
+     * 获取鸽子的主人实体
+     */
+    public static Player getOwner(PigeonEntity pigeon, Level level) {
+        UUID uuid = pigeon.getOwnerUUID();
+        if (uuid == null || level == null) {
+            return null;
         }
-        var passengers = pigeon.getPassengers();
-        return passengers.isEmpty() || passengers.get(0) == pigeon;
+        return level.getPlayerByUUID(uuid);
     }
-    public static boolean trySitOnPlayerShoulder(PigeonEntity pigeon, Player player) {
-        if (!canSitOnPlayerShoulder(pigeon, player)) {
-            return false;
+    
+    /**
+     * 检查主人是否在线且存活
+     */
+    public static boolean isOwnerAlive(PigeonEntity pigeon, Level level) {
+        Player owner = getOwner(pigeon, level);
+        return owner != null && owner.isAlive();
+    }
+    
+    /**
+     * 传送到主人身边
+     */
+    public static void teleportToOwner(PigeonEntity pigeon, Player owner) {
+        double teleportDistance = 2.5D;
+        double angle = pigeon.getRandom().nextDouble() * Math.PI * 2;
+        double teleportX = owner.getX() + Math.cos(angle) * teleportDistance;
+        double teleportZ = owner.getZ() + Math.sin(angle) * teleportDistance;
+        double teleportY = owner.getY();
+        
+        BlockPos teleportPos = BlockPos.containing(teleportX, teleportY, teleportZ);
+        if (pigeon.level().isLoaded(teleportPos)) {
+            pigeon.moveTo(teleportX, teleportY, teleportZ, pigeon.yRotO, pigeon.xRotO);
         }
-        if (!pigeon.level().isClientSide) {
-            pigeon.startRiding(player);
-            return true;
+        if (pigeon.isFlyingToOwner()) {
+            pigeon.setFlyingToOwner(false);
         }
-        return false;
+    }
+    
+    /**
+     * 检查是否需要传送（距离过远）
+     */
+    public static boolean shouldTeleport(PigeonEntity pigeon, Player owner) {
+        return pigeon.distanceTo(owner) > TELEPORT_DISTANCE;
     }
 }
-

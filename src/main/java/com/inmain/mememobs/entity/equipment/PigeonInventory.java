@@ -43,14 +43,22 @@ public class PigeonInventory {
     }
     public void loadNBT(HolderLookup.Provider registries, CompoundTag tag) {
         clear();
-        if (tag.contains("Equipment", 9)) {
-            ListTag listTag = tag.getList("Equipment", 10);
-            for (int i = 0; i < listTag.size(); i++) {
-                CompoundTag itemTag = listTag.getCompound(i);
-                byte slot = itemTag.getByte("Slot");
-                if (slot >= 0 && slot < SLOT_COUNT) {
-                    equipment[slot] = ItemStack.parseOptional(registries, itemTag);
+        if (tag.contains("Equipment", 9)) { // 9 = ListTag
+            try {
+                ListTag listTag = tag.getList("Equipment", 10); // 10 = CompoundTag
+                for (int i = 0; i < listTag.size(); i++) {
+                    try {
+                        CompoundTag itemTag = listTag.getCompound(i);
+                        byte slot = itemTag.getByte("Slot");
+                        if (slot >= 0 && slot < SLOT_COUNT) {
+                            equipment[slot] = ItemStack.parseOptional(registries, itemTag);
+                        }
+                    } catch (Exception e) {
+                        // 忽略单个槽位加载错误
+                    }
                 }
+            } catch (Exception e) {
+                // 忽略装备列表加载错误
             }
         }
     }

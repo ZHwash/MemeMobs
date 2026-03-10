@@ -1,6 +1,5 @@
 package com.inmain.mememobs.entity.ai;
 import com.inmain.mememobs.entity.custom.PigeonEntity;
-import com.inmain.mememobs.entity.helper.PigeonAIBehaviorHelper;
 import net.minecraft.world.entity.ai.goal.Goal;
 import java.util.EnumSet;
 import java.util.List;
@@ -34,7 +33,8 @@ public class PigeonFlockMovementGoal extends Goal {
         return PigeonSocialSystem.shouldPerformSocialBehavior(this.pigeon, companions);
     }
     private boolean shouldPerformFlockMovement() {
-        return PigeonAIBehaviorHelper.canPerformAIBehavior(this.pigeon);
+        // 跳舞时不执行群体移动
+        return !this.pigeon.isDancing();
     }
     @Override
     public boolean canContinueToUse() {

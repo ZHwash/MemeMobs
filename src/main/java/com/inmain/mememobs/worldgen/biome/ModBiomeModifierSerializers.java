@@ -17,14 +17,20 @@ import java.util.List;
 public class ModBiomeModifierSerializers {
     public static final DeferredRegister<MapCodec<? extends BiomeModifier>> BIOME_MODIFIER_SERIALIZERS =
         DeferredRegister.create(NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, MemeMobs.MOD_ID);
-    public static void register() {
+    
+    static {
+        // 静态初始化块中注册，确保在 RegisterEvent 触发前完成
         BIOME_MODIFIER_SERIALIZERS.register("height_limited_spawn", () ->
             HeightLimitedSpawnModifier.CODEC
         );
         BIOME_MODIFIER_SERIALIZERS.register("structure_proximity_spawn", () ->
             StructureProximitySpawnModifier.CODEC
         );
+        BIOME_MODIFIER_SERIALIZERS.register("giant_pigeon_spawn", () ->
+                GiantPigeonSpawnModifier.CODEC
+        );
     }
+
     public record HeightLimitedSpawnModifier(
         HolderSet<Biome> biomes,
         List<MobSpawnSettings.SpawnerData> spawners,

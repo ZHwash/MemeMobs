@@ -1,6 +1,5 @@
 package com.inmain.mememobs.entity.ai;
 import com.inmain.mememobs.entity.custom.PigeonEntity;
-import com.inmain.mememobs.entity.helper.PigeonAIBehaviorHelper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
@@ -181,7 +180,8 @@ public class PigeonSocialSystem {
         return Math.min(weight, 1.0D);
     }
     public static boolean shouldPerformSocialBehavior(PigeonEntity pigeon, List<PigeonEntity> companions) {
-        if (!PigeonAIBehaviorHelper.canPerformAIBehavior(pigeon)) {
+        // 跳舞时不执行社交行为
+        if (pigeon.isDancing()) {
             return false;
         }
         if (companions.isEmpty()) {

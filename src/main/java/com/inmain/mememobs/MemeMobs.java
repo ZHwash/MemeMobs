@@ -38,7 +38,7 @@ public class MemeMobs {
         ModBlocks.BLOCK_ITEMS.register(modEventBus);
         ModEntities.ENTITY_TYPES.register(modEventBus);
         com.inmain.mememobs.item.ModSounds.SOUNDS.register(modEventBus);
-        ModBiomeModifierSerializers.register();
+        ModBiomeModifierSerializers.BIOME_MODIFIER_SERIALIZERS.register(modEventBus);
         modEventBus.register(this);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             modEventBus.register(ClientEventHandler.class);
@@ -104,9 +104,6 @@ public class MemeMobs {
                         .then(net.minecraft.commands.Commands.literal("corn_wild")
                             .executes(context -> locateNearestCorn(context.getSource(), true))
                         )
-                    )
-                    .then(net.minecraft.commands.Commands.literal("check_advancement")
-                        .executes(context -> checkRootAdvancement(context.getSource()))
                     )
             );
         }
@@ -211,34 +208,6 @@ public class MemeMobs {
                 );
             }
         }
-        private int checkRootAdvancement(net.minecraft.commands.CommandSourceStack source) {
-            var player = source.getPlayer();
-            if (player == null) {
-                source.sendFailure(net.minecraft.network.chat.Component.literal("该命令只能由玩家执行"));
-                return 0;
-            }
-            var advancementManager = source.getServer().getAdvancements();
-            var rootAdvancementHolder = advancementManager.get(net.minecraft.resources.ResourceLocation.parse("meme_mobs:root"));
-            if (rootAdvancementHolder == null) {
-                source.sendFailure(net.minecraft.network.chat.Component.literal("未找到根进度！"));
-                return 0;
-            }
-            var rootAdvancement = rootAdvancementHolder.value();
-            var progress = player.getAdvancements().getOrStartProgress(rootAdvancementHolder);
-            var completedSet = new java.util.HashSet<String>();
-            for (String s : progress.getCompletedCriteria()) {
-                completedSet.add(s);
-            }
-            source.sendSuccess(() -> net.minecraft.network.chat.Component.literal("=== 根进度检测 ==="), false);
-            source.sendSuccess(() -> net.minecraft.network.chat.Component.literal("已完成：" + (progress.isDone() ? "✅ 是" : "❌ 否")), false);
-            source.sendSuccess(() -> net.minecraft.network.chat.Component.literal("已完成的条件数：" + completedSet.size()), false);
-            rootAdvancement.criteria().forEach((criteriaName, criteriaCondition) -> {
-                boolean completed = completedSet.contains(criteriaName);
-                String status = completed ? "✅ 已完成" : "❌ 未完成";
-                source.sendSuccess(() -> net.minecraft.network.chat.Component.literal("  - " + criteriaName + ": " + status), false);
-            });
-            return 1;
-        }
     }
     public static class VanillaEggEventHandler {
         @SubscribeEvent
@@ -276,4 +245,3 @@ public class MemeMobs {
         }
     }
 }
-
