@@ -1,0 +1,58 @@
+{
+  "parent": "meme_mobs:corn/find_wild_corn",
+  "criteria": {
+    "observe_giant_pigeon": {
+      "conditions": {
+        "item": {
+          "items": "minecraft:spyglass"
+        },
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type_specific": {
+                "type": "minecraft:player",
+                "looking_at": {
+                  "type": "meme_mobs:giant_pigeon",
+                  "distance": {
+                    "absolute": {
+                      "max": 64
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:using_item"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:spyglass"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.what_is_this_thing.title",
+      "color": "#FF5500",
+      "bold": true
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.what_is_this_thing.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "requirements": [
+    [
+      "observe_giant_pigeon"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  },
+  "sends_telemetry_event": true
+}

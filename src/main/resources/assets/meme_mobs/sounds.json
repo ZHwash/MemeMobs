@@ -1,0 +1,128 @@
+{
+  "entity.pigeon.coo_1": {
+    "subtitle": "subtitles.entity.pigeon.coo",
+    "sounds": [
+      "meme_mobs:entity/pigeon/pigeon_coo_1"
+    ]
+  },
+  "entity.pigeon.coo_2": {
+    "subtitle": "subtitles.entity.pigeon.coo",
+    "sounds": [
+      "meme_mobs:entity/pigeon/pigeon_coo_2"
+    ]
+  },
+  "entity.pigeon.coo_3": {
+    "subtitle": "subtitles.entity.pigeon.coo",
+    "sounds": [
+      "meme_mobs:entity/pigeon/pigeon_coo_3"
+    ]
+  },
+  "entity.pigeon.coo_4": {
+    "subtitle": "subtitles.entity.pigeon.coo",
+    "sounds": [
+      "meme_mobs:entity/pigeon/pigeon_coo_4"
+    ]
+  },
+  "entity.pigeon.coo_5": {
+    "subtitle": "subtitles.entity.pigeon.coo",
+    "sounds": [
+      "meme_mobs:entity/pigeon/pigeon_coo_5"
+    ]
+  },
+  
+  "entity.pigeon_chicken.ambient": {
+    "subtitle": "subtitles.entity.pigeon_chicken.ambient",
+    "sounds": [
+      {
+        "name": "entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.pigeon_chicken.hurt": {
+    "subtitle": "subtitles.entity.pigeon_chicken.hurt",
+    "sounds": [
+      {
+        "name": "entity.chicken.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.pigeon_chicken.death": {
+    "subtitle": "subtitles.entity.pigeon_chicken.death",
+    "sounds": [
+      {
+        "name": "entity.chicken.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.pigeon_chicken.step": {
+    "subtitle": "subtitles.entity.pigeon_chicken.step",
+    "sounds": [
+      {
+        "name": "entity.chicken.step",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.pigeon_chicken.egg": {
+    "subtitle": "subtitles.entity.pigeon_chicken.egg",
+    "sounds": [
+      {
+        "name": "entity.chicken.egg",
+        "type": "event"
+      }
+    ]
+  },
+  
+  "entity.pigeon_chick.ambient": {
+    "subtitle": "subtitles.entity.pigeon_chick.ambient",
+    "sounds": [
+      {
+        "name": "entity.chicken.ambient",
+        "type": "event",
+        "pitch": 1.2
+      }
+    ]
+  },
+  "entity.pigeon_chick.hurt": {
+    "subtitle": "subtitles.entity.pigeon_chick.hurt",
+    "sounds": [
+      {
+        "name": "entity.chicken.hurt",
+        "type": "event",
+        "pitch": 1.2
+      }
+    ]
+  },
+  "entity.pigeon_chick.death": {
+    "subtitle": "subtitles.entity.pigeon_chick.death",
+    "sounds": [
+      {
+        "name": "entity.chicken.death",
+        "type": "event",
+        "pitch": 1.2
+      }
+    ]
+  },
+  "music.pigeon_dance": {
+    "sounds": [
+      {
+        "name": "meme_mobs:music/pigeon_dance",
+        "stream": true
+      }
+    ]
+  },
+  
+  "entity.pigeon_chick.step": {
+    "subtitle": "subtitles.entity.pigeon_chick.step",
+    "sounds": [
+      {
+        "name": "entity.chicken.step",
+        "type": "event",
+        "pitch": 1.2
+      }
+    ]
+  }
+}

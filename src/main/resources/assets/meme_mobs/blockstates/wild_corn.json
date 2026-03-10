@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "meme_mobs:block/wild_corn_lower",
+      "render_type": "cutout"
+    },
+    "half=upper": {
+      "model": "meme_mobs:block/wild_corn_upper",
+      "render_type": "cutout"
+    }
+  }
+}

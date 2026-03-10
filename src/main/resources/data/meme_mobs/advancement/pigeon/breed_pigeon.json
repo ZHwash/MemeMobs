@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "bred": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "child": {
+          "type": "meme_mobs:crazy_pigeon"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "meme_mobs:pigeon_egg"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.breed_pigeon.title",
+      "color": "#FF55FF"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.breed_pigeon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:pigeon/feed_pigeon",
+  "rewards": {
+    "experience": 20
+  }
+}

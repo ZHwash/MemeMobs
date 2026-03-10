@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "meme_mobs:corn_kernels"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.get_corn_kernels.title",
+      "color": "#FFAA00"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.get_corn_kernels.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:corn/find_wild_corn",
+  "criteria": {
+    "get_kernels": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["meme_mobs:corn_kernels"],
+            "source": "block_drop",
+            "source_block": {
+              "blocks": ["meme_mobs:wild_corn"]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 10
+  }
+}

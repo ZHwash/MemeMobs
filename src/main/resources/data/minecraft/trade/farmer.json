@@ -1,0 +1,68 @@
+{
+  "trades": [
+    {
+      "level": 1,
+      "max_uses": 24,
+      "xp": 2,
+      "price_multiplier": 0.05,
+      "trader": "minecraft:villager",
+      "type": "minecraft:buy",
+      "cost_a": {
+        "id": "meme_mobs:corn_kernels",
+        "count": 3
+      },
+      "reward_exp": true
+    },
+    {
+      "level": 1,
+      "max_uses": 24,
+      "xp": 2,
+      "price_multiplier": 0.05,
+      "trader": "minecraft:villager",
+      "type": "minecraft:sell",
+      "item_a": {
+        "id": "meme_mobs:corn",
+        "count": 6
+      },
+      "price": {
+        "id": "minecraft:emerald",
+        "count": 1
+      },
+      "reward_exp": true
+    },
+    {
+      "level": 2,
+      "max_uses": 12,
+      "xp": 5,
+      "price_multiplier": 0.1,
+      "trader": "minecraft:villager",
+      "type": "minecraft:sell",
+      "item_a": {
+        "id": "meme_mobs:corn",
+        "count": 8
+      },
+      "price": {
+        "id": "minecraft:emerald",
+        "count": 2
+      },
+      "reward_exp": true
+    },
+    {
+      "level": 3,
+      "max_uses": 12,
+      "xp": 10,
+      "price_multiplier": 0.1,
+      "trader": "minecraft:villager",
+      "type": "minecraft:buy",
+      "cost_a": {
+        "id": "meme_mobs:roasted_pigeon_meat",
+        "count": 2
+      },
+      "price": {
+        "id": "minecraft:emerald",
+        "count": 3
+      },
+      "reward_exp": true
+    }
+  ]
+}

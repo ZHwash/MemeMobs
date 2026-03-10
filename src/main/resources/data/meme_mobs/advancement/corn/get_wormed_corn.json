@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "meme_mobs:wormed_corn"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.get_wormed_corn.title",
+      "color": "#AA5500"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.get_wormed_corn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "meme_mobs:corn/harvest_corn",
+  "criteria": {
+    "get_wormed": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["meme_mobs:wormed_corn"],
+            "source": "block_drop",
+            "source_block": {
+              "blocks": ["meme_mobs:corn_crop"]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

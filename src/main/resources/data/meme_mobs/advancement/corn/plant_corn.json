@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "plant_corn": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "block": "meme_mobs:corn_crop",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "meme_mobs:corn_crop_icon"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.plant_corn.title",
+      "color": "#55FF55"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.plant_corn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:corn/get_corn_kernels",
+  "requirements": [
+    ["plant_corn"]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

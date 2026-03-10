@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "meme_mobs:pigeon_dance_music_disc"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.get_dance_disc.title",
+      "color": "#FFD700"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.get_dance_disc.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:pigeon/kill_wild_pigeon",
+  "criteria": {
+    "get_disc": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["meme_mobs:pigeon_dance_music_disc"],
+            "source": "mob_drop",
+            "source_entity": {
+              "type": "meme_mobs:crazy_pigeon",
+              "nbt": "{IsTamed:0b}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["get_disc"]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

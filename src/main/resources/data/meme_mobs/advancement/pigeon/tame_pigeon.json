@@ -1,0 +1,32 @@
+{
+  "criteria": {
+    "tame": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "meme_mobs:crazy_pigeon"
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "meme_mobs:corn_bug"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.tame_pigeon.title",
+      "color": "#55FFFF"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.tame_pigeon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:corn/get_corn_bug",
+  "rewards": {
+    "experience": 30
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "play_disc": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "meme_mobs:pigeon_dance_music_disc"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.dance_together.title",
+      "color": "#FF00FF",
+      "bold": true
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.dance_together.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:item/get_dance_disc",
+  "requirements": [
+    ["play_disc"]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

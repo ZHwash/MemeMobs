@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:vegetation_patch",
+  "config": {
+    "surface": "floor",
+    "depth": 1,
+    "vertical_range": 3,
+    "extra_bottom_block_chance": 0,
+    "extra_edge_column_chance": 0.1,
+    "vegetation_chance": 0.9,
+    "xz_radius": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
+    "replaceable": "#minecraft:replaceable_plants",
+    "ground_state": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:farmland",
+        "Properties": {
+          "moisture": "7"
+        }
+      }
+    },
+    "vegetation_feature": {
+      "feature": "meme_mobs:corn_crop",
+      "placement": []
+    }
+  }
+}

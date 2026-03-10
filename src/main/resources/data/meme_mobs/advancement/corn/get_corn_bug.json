@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "meme_mobs:corn_bug"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.get_corn_bug.title",
+      "color": "#55AA55"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.get_corn_bug.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "meme_mobs:corn/get_wormed_corn",
+  "criteria": {
+    "get_bug": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "meme_mobs:corn_bug",
+        "ingredients": [
+          {
+            "items": ["meme_mobs:wormed_corn"]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 10
+  }
+}

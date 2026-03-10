@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "meme_mobs:wormed_corn"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "meme_mobs:corn_bug"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "feed": {
+      "trigger": "minecraft:player_interacted_with_entity",
+      "conditions": {
+        "entity": {
+          "type": "meme_mobs:crazy_pigeon"
+        },
+        "item": {
+          "items": ["meme_mobs:corn_kernels"]
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "meme_mobs:corn_kernels"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.feed_pigeon.title",
+      "color": "#FF5555"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.feed_pigeon.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:corn/get_corn_kernels",
+  "rewards": {
+    "experience": 15
+  }
+}

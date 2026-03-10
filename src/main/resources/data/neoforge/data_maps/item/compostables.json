@@ -1,0 +1,13 @@
+{
+  "values": {
+    "meme_mobs:corn_kernels": {
+      "chance": 0.5
+    },
+    "meme_mobs:corn": {
+      "chance": 0.65
+    },
+    "meme_mobs:roasted_corn": {
+      "chance": 0.85
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "meme_mobs:corn"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.harvest_corn.title",
+      "color": "#FFFF55"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.harvest_corn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:corn/plant_corn",
+  "criteria": {
+    "harvest": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["meme_mobs:corn"],
+            "source": "block_drop",
+            "source_block": {
+              "blocks": ["meme_mobs:corn_crop"]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 15
+  }
+}

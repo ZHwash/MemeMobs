@@ -1,0 +1,35 @@
+{
+  "criteria": {
+    "find_wild_corn": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "block": "meme_mobs:wild_corn"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "meme_mobs:wild_corn"
+    },
+    "title": {
+      "translate": "advancement.meme_mobs.find_wild_corn.title",
+      "color": "#00AA00"
+    },
+    "description": {
+      "translate": "advancement.meme_mobs.find_wild_corn.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "meme_mobs:root",
+  "requirements": [
+    [
+      "find_wild_corn"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}
