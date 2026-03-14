@@ -16,6 +16,14 @@ public class PigeonRenderer extends GeoEntityRenderer<PigeonEntity> {
         poseStack.pushPose();
         float scale = getEntityScale(entity);
         poseStack.scale(scale, scale, scale);
+        
+        // 在舞蹈或坐下时禁用阴影投射，防止腿部穿模
+        if (entity.isDancing() || entity.isSitting()) {
+            this.shadowRadius = 0.0F;
+        } else {
+            this.shadowRadius = getShadowRadius(entity);
+        }
+        
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
         poseStack.popPose();
     }
@@ -44,6 +52,7 @@ public class PigeonRenderer extends GeoEntityRenderer<PigeonEntity> {
         }
         return color.getTexture();
     }
+    
     @Override
     protected float getShadowRadius(PigeonEntity entity) {
         PigeonColor color = entity.getColor();
