@@ -7,7 +7,7 @@
 
 MemeMobs is a Minecraft mod that adds various internet meme creatures to Minecraft, starting with the Crazy Pigeon!
 
-- **Version**: 0.0.1beta
+- **Version**: 0.0.1
 - **Minecraft Version**: 1.21.1
 - **Loader**: NeoForge
 - **Mod ID**: `meme_mobs`
@@ -53,8 +53,6 @@ MemeMobs is a Minecraft mod that adds various internet meme creatures to Minecra
 
 ### Caring for Pigeons
 - **Feeding**: Use corn kernels to speed up growth or induce breeding
-- **Equipping**: Right-click tamed pigeons with equipment items
-- **Dyeing**: Use dyes to color pigeon leg bands
 - **Command**: Use `/mememobs help` for mod-specific commands
 
 ### Corn Farming
@@ -166,7 +164,7 @@ MemeMobs（迷因生物）是一个为Minecraft添加各种网络迷因生物的
 
 ### 主要功能
 - **鸽子生物**：可驯服的鸽子，有不同颜色变体（蓝色、红色、鸡型）
-- **彩蛋**：等待你来发现
+- **彩蛋生物**：等待你来发现
 - **玉米系统**：两格高的玉米作物、野生玉米及相关产品
 - **游戏玩法**：驯服系统、坐下/跟随模式、跳舞、繁殖、进化
 - **进度系统**：鸽子线和玉米线的成就
@@ -192,7 +190,7 @@ MemeMobs（迷因生物）是一个为Minecraft添加各种网络迷因生物的
 
 ### 技术信息
 - **模组ID**：`meme_mobs`
-- **版本**：0.0.1beta
+- **版本**：0.0.1
 - **Minecraft版本**：1.21.1
 - **加载器**：NeoForge
 - **前置模组**：GeckoLib 4.8.4+ https://www.curseforge.com/minecraft/mc-mods/geckolib
